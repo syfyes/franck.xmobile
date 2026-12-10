@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: stock3d
+      POSTGRES_PASSWORD: stock3d
+      POSTGRES_DB: stock3d
+      TZ: UTC
+    ports:
+      # 5433 pour ne pas entrer en conflit avec la base des exercices du cours (5432)
+      - "5433:5432"
+    volumes:
+      - stock3d_data:/var/lib/postgresql
+
+volumes:
+  stock3d_data:

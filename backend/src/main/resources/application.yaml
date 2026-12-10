@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: stock3d-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/stock3d}
+    username: ${DB_USER:stock3d}
+    password: ${DB_PASSWORD:stock3d}
+
+  jpa:
+    hibernate:
+      # update : le stock n'est pas effacé à chaque redémarrage
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # En production, la clé est fournie par variable d'environnement (jamais commitée).
+    # Valeur par défaut réservée au développement local (>= 256 bits pour HS256).
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me-123456}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  seed:
+    # Crée des comptes et quelques références de démo si la base est vide
+    enabled: ${SEED_ENABLED:true}

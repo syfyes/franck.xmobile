@@ -1,0 +1,17 @@
+# Configuration des tests : base H2 en mémoire, aucune dépendance à Docker/PostgreSQL
+spring:
+  datasource:
+    url: jdbc:h2:mem:${random.uuid};MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+app:
+  jwt:
+    secret: test-secret-test-secret-test-secret-test-secret-0123456789
+    expiration-minutes: 60
+  seed:
+    enabled: true

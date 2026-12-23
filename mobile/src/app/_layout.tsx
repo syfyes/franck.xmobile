@@ -23,7 +23,8 @@ function Navigation() {
 
     // Écrans protégés : inaccessibles sans être connecté (redirection automatique vers /login)
     return (
-        <Stack>
+        // Barre du haut opaque : sur iOS récent elle est transparente par défaut et recouvre le contenu
+        <Stack screenOptions={{ headerTransparent: false, headerStyle: { backgroundColor: "white" }, headerShadowVisible: true }}>
             <Stack.Protected guard={!!session}>
                 <Stack.Screen name="index" options={{ title: "Stock 3D" }} />
                 <Stack.Screen name="scanner" options={{ title: "Scanner une boîte" }} />
